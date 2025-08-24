@@ -1,0 +1,13 @@
+SELECT
+  t2.time,
+  t2.total_precipitation_6hr
+FROM
+  `gcp-public-data-weathernext.WeatherNext.59572747_4_0` AS t1,
+  t1.forecast AS t2
+WHERE
+  ST_CONTAINS(t1.geography_polygon, ST_GEOGPOINT(12.352571, 77.955974
+
+))
+  AND t1.init_time BETWEEN TIMESTAMP('2024-10-20 18:00:00 UTC')
+  AND TIMESTAMP('2024-10-25 18:00:00 UTC')
+  AND t2.hours = 6 --fetch the 6 hour forecast for each init_time
